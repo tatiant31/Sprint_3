@@ -1,4 +1,4 @@
-import datetime
+from datetime import datetime
 
 class OnlineSalesRegisterCollector:
 
@@ -15,10 +15,10 @@ class OnlineSalesRegisterCollector:
 
     #геттеры
     @property
-    def get_name_items(self):
+    def name_items(self):
         return self.__name_items
     @property
-    def get_number_items(self):
+    def number_items(self):
         return self.__number_items
 
     #метод добавляет товары в чек.
@@ -29,7 +29,6 @@ class OnlineSalesRegisterCollector:
         elif name not in self.__item_price:
             raise NameError ('Позиция отсутствует в товарном справочнике')
         else:
-            self.__item_price[name] += self.__item_price[name]
             #добавляем товар в name_items
             self.__name_items.append(name)
             # увеличиваем значение number_items на 1.
@@ -66,11 +65,11 @@ class OnlineSalesRegisterCollector:
         total = []
         #Скидка при количестве товаров больше 10
         discount = 0.9 if self.__number_items > 10 else 1.0
-
+         # Находим товары с 20% налогом и их цены
         for name_item in self.__name_items:
-            if self.__tax_rate.get(name_item, 0) == 20:
-                twenty_percent_tax.append(self.__tax_rate[name_item])
-                total.append(self.__item_price[name_item] * discount)
+            if self.__tax_rate[name_item] == 20:
+               twenty_percent_tax.append(name_item)
+               total.append(self.__item_price[name_item]* discount)
         #стоимость товара * 0,2.
         nds_sum = sum(total) * 0.2
         return nds_sum
@@ -81,11 +80,12 @@ class OnlineSalesRegisterCollector:
         total = []
         # Скидка при количестве товаров больше 10
         discount = 0.9 if self.__number_items > 10 else 1.0
+        # Находим товары с 10% налогом и их цены
         for name_item in self.__name_items:
-            if self.__tax_rate.get(name_item, 0) == 10:
-                ten_percent_tax.append(self.__tax_rate[name_item])
+            if self.__tax_rate[name_item] == 10:
+                ten_percent_tax.append(name_item)
                 total.append(self.__item_price[name_item] * discount)
-            # стоимость товара * 0,2.
+            # стоимость товара * 0,1.
         nds_sum = sum(total) * 0.1
         return nds_sum
 
@@ -111,7 +111,7 @@ class OnlineSalesRegisterCollector:
     @staticmethod
     def get_date_and_time():
         date_and_time = []
-        now = datetime.datetime.now()
+        now = datetime.now()
         date = [
             ['часы', lambda x: x.hour],
             ['минуты', lambda x: x.minute],
@@ -130,8 +130,8 @@ if __name__ == '__main__':
     register.add_item_to_cheque('молоко')
     register.add_item_to_cheque('чипсы')
     register.add_item_to_cheque('кола')
-    print(f"Товары: {register.get_name_items}")
-    print(f"Количество товаров: {register.get_number_items}")
+    print(f"Товары: {register.name_items}")
+    print(f"Количество товаров: {register.number_items}")
     print(f"Стоимость товаров: {register.check_amount()}")
     print(f"Общая стоимость товаров: {register.check_amount()}")
     print(f"НДС для товаров со ставкой 20%: {register.twenty_percent_tax_calculation()}")
